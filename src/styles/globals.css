@@ -1,0 +1,7 @@
+/* React entry-point only. The supplied component stylesheet is intentionally
+   preserved because it contains the exact prototype motion, responsive rules,
+   RTL rules, transitions and visual tokens. */
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }

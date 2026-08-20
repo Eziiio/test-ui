@@ -1,0 +1,170 @@
+/* ============================================================
+   SAHRA DESIGN SYSTEM — TOKENS
+   Source of truth: Design/sahra-platform-admin-web.html
+   (Platform Admin Console prototype, client-approved visual style)
+
+   Theme switch mechanism matches the source prototype exactly:
+   add/remove class "dark" on the same element that carries class
+   "app" — e.g. document.getElementById('app').classList.toggle('dark').
+   This lets these tokens drop into the real app with no rework.
+
+   RTL: layout in components.css uses logical properties
+   (inset-inline-start/end, margin-inline-*, padding-inline-*) so
+   simply setting dir="rtl" on <html>/.app mirrors the UI, matching
+   the source prototype's Arabic/Urdu behaviour.
+   ============================================================ */
+
+:root{
+  /* ---------- COLOR · LIGHT (default) ----------
+     CORRECTION: --sage, --amber-deep and --red measured just under 4.5:1
+     (WCAG AA) against their own --*-soft pairing (pills, badges) — 4.38,
+     4.39 and 3.98:1 respectively. Nudged darker (imperceptibly, ~2-9%)
+     until each clears 4.5:1 with margin; verified this doesn't regress
+     their other pairings (still 4.6-5.7:1 on --card/--cream). */
+  --teal:#45A29C;        --teal-deep:#2F7D77;   --teal-soft:#E3F0EE;
+  --sage:#4E7443;        --sage-deep:#3D5C34;   --sage-soft:#E9F0E3;
+  --sand:#E9D6A8;        --sand-deep:#D9C489;   --sand-soft:#F3EAD3;
+  --amber:#B4832A;       --amber-deep:#88631F;  --amber-soft:#F4EBD8;
+  --red:#C0483C;         --red-deep:#A23A30;    --red-soft:#F6E2DF;
+  --gold:#8A6A1E;        --gold-deep:#6E5417;   --gold-soft:#EFE3C2;
+  --violet:#6B5B95;      --violet-deep:#544878; --violet-soft:#ECE7F1;
+  --indigo:#6A6560;      --indigo-deep:#544F4A; --indigo-soft:#ECE7DD;
+
+  --charcoal:#6A6560; --ink:#2B2822;
+  /* CORRECTION: was #9A9388 — measured 2.75:1 on --cream and 3.04:1 on
+     --card, both below WCAG AA's 4.5:1 for normal text. Darkened to clear
+     4.5:1 on the tighter of the two surfaces (--cream) with margin. */
+  --muted:#726C63;
+  --cream:#F7F3E9; --card:#FFFFFF; --card-2:#FBF8F0;
+  --line:#E9E2D1; --input-bg:#EFE9DA;
+
+  --dune1:#EFE6CE; --dune2:#E7D6AB; --dune3:#DCC48F;
+  --sidebar:#1F2B1B;
+
+  /* on-color text — for content painted directly on a saturated fill */
+  --on-color:#FFFFFF;
+
+  /* CORRECTION: solid-fill button green, deliberately theme-invariant like
+     --chrome-*. --sage itself gets lightened in dark mode so it still reads
+     as text/tint on dark surfaces — correct for that job, wrong for a solid
+     button needing white text on top: reusing it there measured 2.57:1 in
+     dark mode (needs 4.5:1). A CTA fill doesn't need to invert with the
+     theme the way page content does, so it doesn't reuse --sage. */
+  --sage-solid:#507845;
+
+  /* ---------- BRAND CHROME ----------
+     Persistent dark-green surface used for the top nav and the login
+     hero panel. Deliberately theme-invariant — it does not flip with
+     light/dark, matching the source prototype's always-dark chrome. */
+  --chrome-1:#294536; --chrome-2:#1F3327; --chrome-3:#14231A;
+  --chrome-accent-rgb:69,162,156;   /* fixed teal tint used for bokeh/eyebrow glow on chrome */
+  --chrome-accent-text:#8FD8D1;     /* text/icon tint readable on chrome */
+  --status-live:#6BE0B0;            /* fixed "live/online" beacon — 24/7 badge, presence dots */
+  /* fixed warm-gold tint for the 24/7 badge — deliberately distinct from
+     --chrome-accent-rgb (teal) so the two pitch pills read apart at a
+     glance; value matches --amber's dark-mode hex, reused rather than
+     invented so it stays in the system's amber family */
+  --chrome-badge-rgb:214,164,74;
+  --chrome-badge-text:#F3D896;
+
+  /* ---------- TYPE ----------
+     Roboto is the primary UI typeface (Material Design's default) —
+     v1.1 briefly trialed Inter, reverted after design review. Locale
+     display fonts are unrelated Google fonts and fall back through
+     Roboto/system before them. */
+  --font-en:'Roboto',system-ui,-apple-system,sans-serif;
+  --font-hi:'Noto Sans Devanagari','Roboto',sans-serif;
+  --font-ar:'Cairo','Roboto',sans-serif;
+  --font-ur:'Noto Nastaliq Urdu','Cairo','Roboto',sans-serif;
+  --font-mono:'Roboto Mono',monospace;
+  --font-display:var(--font-en);
+
+  /* Material Design type scale, mapped onto the prototype's observed sizes */
+  --fs-display-lg:50px;  --fs-display-md:34px;  --fs-display-sm:27px;
+  --fs-headline:22px;    --fs-title-lg:18px;    --fs-title-md:15.5px; --fs-title-sm:14px;
+  --fs-body-lg:15px;     --fs-body-md:13.5px;   --fs-body-sm:12.5px;
+  /* CORRECTION: --fs-label-sm was 10.5px — below the system's new type-size
+     floor: 12px minimum on web, 14px minimum on mobile (see the mobile
+     override block at the bottom of this file). Raised to the web floor. */
+  --fs-label-lg:13px;    --fs-label-md:12px;    --fs-label-sm:12px;
+
+  --fw-regular:400; --fw-medium:500; --fw-bold:700; --fw-black:800;
+
+  /* ---------- SHAPE ---------- */
+  /* the prototype uses one uniform sharp radius across every surface —
+     deliberate brand choice (echoes the hex-grid motif), kept as-is */
+  --r-sm:4px; --r-md:4px; --r-lg:4px; --r-xl:4px; --r-full:999px;
+
+  /* ---------- ELEVATION ---------- */
+  --sh-0:none;
+  --sh-1:0 1px 2px rgba(16,24,40,.04), 0 6px 16px rgba(16,24,40,.05);
+  --sh-2:0 18px 50px rgba(16,24,40,.20);
+  --sh-3:0 24px 64px rgba(16,24,40,.26);
+
+  /* ---------- ICONS ----------
+     Material Symbols (Outlined), loaded as a variable font. Glyph is
+     selected by writing its ligature name as the element's text
+     content, e.g. <span class="msym">search</span>. Five sizes cover
+     every density in the system; opsz tracks size for correct optical
+     rendering per Google's spec, not just a font-size bump. */
+  --icon-xs:16px; --icon-sm:18px; --icon-md:20px; --icon-lg:24px; --icon-xl:32px;
+  /* default stroke weight for the whole icon set — light (300), not
+     regular (400), for a slightly finer, more elegant line. .msym-bold
+     stays at 700 as a deliberate, separate emphasis exception. */
+  --icon-wght:300; --icon-wght-bold:700;
+
+  /* ---------- SPACING · 4px base grid ---------- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-11:44px; --sp-12:48px;
+  --sp-16:64px; --sp-22:88px;
+
+  /* ---------- MOTION ---------- */
+  --ease-standard:cubic-bezier(.2,.8,.2,1);
+  --ease-emphasized:cubic-bezier(.3,.9,.3,1);
+  --dur-fast:120ms; --dur-base:150ms; --dur-moderate:280ms; --dur-slow:350ms; --dur-slower:600ms;
+
+  /* ---------- Z-INDEX ---------- */
+  --z-base:1; --z-sticky:30; --z-fab:40; --z-nav:45; --z-dropdown:60; --z-overlay:80;
+  --z-modal:100; --z-toast:120; --z-lock:130;
+}
+
+/* ---------- COLOR · DARK ---------- */
+.app.dark, [data-theme="dark"]{
+  --teal:#57B7B0;   --teal-deep:#82D2CB;   --teal-soft:#123230;
+  --sage:#86AC77;   --sage-deep:#9FC48F;   --sage-soft:#1A2617;
+  --sand:#37322A;   --sand-deep:#48423A;   --sand-soft:#2A251E;
+  --amber:#D6A44A;  --amber-deep:#E8BE72;  --amber-soft:#2E2611;
+  --red:#E0685C;    --red-deep:#C74C3F;    --red-soft:#341C1A;
+  --gold:#D9B15C;   --gold-deep:#E9C880;   --gold-soft:#2E2717;
+  --violet:#A996C8; --violet-deep:#C1B2DC; --violet-soft:#221C2B;
+  --indigo:#B3ABA0; --indigo-deep:#CFC8BE; --indigo-soft:#242019;
+
+  --charcoal:#B3ABA0; --ink:#F2EEE4; --muted:#8E877C;
+  --cream:#14110C; --card:#1E1A14; --card-2:#242019;
+  --line:#322C23; --input-bg:#242019;
+
+  --dune1:#221D15; --dune2:#1A160F; --dune3:#13100B;
+  --sidebar:#0E140C;
+
+  --sh-1:0 2px 6px rgba(0,0,0,.30), 0 8px 22px rgba(0,0,0,.34);
+  --sh-2:0 24px 60px rgba(0,0,0,.6);
+  --sh-3:0 30px 76px rgba(0,0,0,.68);
+}
+
+/* language → display font (matches source prototype's .app.lang-* pattern) */
+.app.lang-hi{--font-display:var(--font-hi)}
+.app.lang-ar{--font-display:var(--font-ar)}
+.app.lang-ur{--font-display:var(--font-ur)}
+
+/* ---------- TYPE SIZE FLOOR ----------
+   Policy: nothing below 12px on web, nothing below 14px on mobile.
+   The type-scale rungs at or under 14px are raised here so every class
+   built on --fs-label-*/--fs-body-sm clears the mobile floor automatically;
+   components.css carries the equivalent mobile bump for the handful of
+   product-facing rules that use a raw px value instead of a token. */
+@media(max-width:767px){
+  :root{
+    --fs-label-sm:14px; --fs-label-md:14px; --fs-label-lg:14px;
+    --fs-body-sm:14px;
+  }
+}
